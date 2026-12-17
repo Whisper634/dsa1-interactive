@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><pre id="out">RUNNING</pre>
+<script src="../content/meta.js"></script>
+<script src="../content/ch1.js"></script><script src="../content/ch2.js"></script><script src="../content/ch3.js"></script><script src="../content/ch4.js"></script>
+<script src="../content/ch5.js"></script><script src="../content/ch6.js"></script><script src="../content/ch7.js"></script><script src="../content/ch8.js"></script><script src="../content/ch9.js"></script><script src="../content/ch10.js"></script><script src="../content/ch11.js"></script><script src="../content/ch12.js"></script><script src="../content/ch13.js"></script>
+<script src="../content/sprint.js"></script><script src="../content/sprint2.js"></script>
+<script src="../content/cheatmulti.js"></script>
+<script src="../content/review.js"></script><script src="../content/review2.js"></script><script src="../content/mistakes.js"></script>
+<script src="../content/mockmulti.js"></script>
+<script src="../content/exams.js"></script><script src="../content/exam0.js"></script>
+<script src="../content/exam_mcq1.js"></script><script src="../content/exam_sprint.js"></script><script src="../content/exam_sprint2.js"></script>
+
+<script src="../content/bootcamp.js"></script>
+<script src="../content/lect1.js"></script><script src="../content/lect2.js"></script><script src="../content/lect3.js"></script><script src="../content/lect4.js"></script>
+<script src="../content/lect5.js"></script>
+<script src="../content/lect6.js"></script><script src="../content/lect7.js"></script><script src="../content/lect8.js"></script><script src="../content/lect9.js"></script><script src="../content/lect10.js"></script><script src="../content/lect11.js"></script><script src="../content/lect12.js"></script><script src="../content/lect13.js"></script>
+<script>
+var errs=[], stats={sections:0,probs:0,mcq:0,num:0,fill:0,ids:{}};
+function chk(p, where, exam){
+  if(!p.id) errs.push(where+': missing id');
+  if(stats.ids[p.id]) errs.push('dup id '+p.id); stats.ids[p.id]=1;
+  if(!p.q||!p.sol) errs.push(p.id+': missing q/sol');
+  if(!exam && !p.hint) errs.push(p.id+': missing hint');
+  stats.probs++;
+  if(p.type==='mcq'){ stats.mcq++; if(!Array.isArray(p.options)||p.options.length!==4) errs.push(p.id+': options!=4'); if(!(p.answerIndex>=0&&p.answerIndex<4)) errs.push(p.id+': answerIndex bad'); }
+  else if(p.type==='num'){ stats.num++; if(typeof p.answer!=='number') errs.push(p.id+': answer not number'); }
+  else if(p.type==='fill'){ stats.fill++; if(!Array.isArray(p.answerAny)||!p.answerAny.length) errs.push(p.id+': answerAny empty'); }
+  else errs.push(p.id+': bad type '+p.type);
+  if(!exam && [1,2,3].indexOf(p.level)<0) errs.push(p.id+': bad level');
+}
+['ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10','ch11','ch12','ch13'].forEach(function(k){
+  var ch=HS[k]; if(!ch){errs.push('missing '+k);return;}
+  if(!Array.isArray(ch.sections)) {errs.push(k+': no sections');return;}
+  ch.sections.forEach(function(sec){
+    stats.sections++;
+    if(!sec.id||!sec.title||!sec.goal||!sec.brief) errs.push(k+' sec missing fields: '+sec.id);
+    if(!Array.isArray(sec.points)||sec.points.length<3) errs.push(sec.id+': points<3');
+    if(!Array.isArray(sec.examples)||sec.examples.length<1) errs.push(sec.id+': examples<1');
+    if(!Array.isArray(sec.problems)||sec.problems.length<6) errs.push(sec.id+': problems<6');
+    (sec.problems||[]).forEach(function(p){chk(p, sec.id);});
+  });
+});
+var boot=HS.bootcamp;
+if(!boot||!Array.isArray(boot.units)||boot.units.length!==16) errs.push('bootcamp units!=16');
+else boot.units.forEach(function(u){ if(!u.name||!u.trigger||!u.trap||!Array.isArray(u.problems)) errs.push('unit bad '+u.id); (u.problems||[]).forEach(function(p){chk(p,'boot-'+u.id);}); });
+if(!Array.isArray(HS.exams)||!HS.exams.length) errs.push('no exams');
+else HS.exams.forEach(function(e){ if(!e.id||!e.name||!Array.isArray(e.problems)) errs.push('exam bad'); (e.problems||[]).forEach(function(p){chk(p,'exam-'+e.id,true);}); });
+if(!HS.review||!Array.isArray(HS.review.lessons)||HS.review.lessons.length!==8) errs.push('review lessons!=8');
+if(!HS.review2||!Array.isArray(HS.review2.lessons)||HS.review2.lessons.length!==7||!HS.review2.strategy) errs.push('review2 bad');
+if(HS.review&&Array.isArray(HS.review.lessons)) HS.review.lessons.forEach(function(L){ if(!L.tag||!L.title||!Array.isArray(L.points)||L.points.length<3||!L.exam||!L.traps) errs.push('review lesson bad '+(L.id||L.tag)); });
+if(HS.exams.length!==9) errs.push('exams!=9 (got '+HS.exams.length+')');
+if(!HS.sprint||!Array.isArray(HS.sprint.blocks)||HS.sprint.blocks.length<8) errs.push('sprint bad');
+else stats.sprintBlocks=HS.sprint.blocks.length;
+if(!HS.sprint2||!Array.isArray(HS.sprint2.blocks)||HS.sprint2.blocks.length<8) errs.push('sprint2 bad');
+else stats.sprint2Blocks=HS.sprint2.blocks.length;
+if(HS.exams.some(function(e){return e.id==='F';})===false) errs.push('missing exam F');
+if(HS.exams.some(function(e){return e.id==='H';})===false) errs.push('missing exam H');
+if(HS.exams.some(function(e){return e.id==='I';})===false) errs.push('missing exam I');
+var lects=['lect1','lect2','lect3','lect4','lect5','lect6','lect7','lect8','lect9','lect10','lect11','lect12','lect13'];
+lects.forEach(function(k){ var ch=HS[k]; if(!ch||!Array.isArray(ch.sections)||ch.sections.length<1) errs.push('lect missing '+k);
+  else ch.sections.forEach(function(sc){ if(Array.isArray(sc.selfcheck)&&sc.selfcheck.length&&(!Array.isArray(sc.answers)||sc.answers.length!==sc.selfcheck.length)) errs.push('answers mismatch '+k+' '+sc.id); }); });
+document.getElementById('out').textContent = JSON.stringify({errors:errs, stats:stats}, null, 1);
+</script>

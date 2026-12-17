@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>check</title>
+<script>
+window.__E = [];
+window.addEventListener("error", function (e) {
+  window.__E.push((e.filename || "?").split("/").pop() + ":" + e.lineno + ":" + e.colno + ":" + (e.message || ""));
+}, true);
+</script></head><body>
+<script src="../content/meta.js"></script>
+<script src="../content/ch1.js"></script>
+<script src="../content/ch2.js"></script>
+<script src="../content/ch3.js"></script>
+<script src="../content/ch4.js"></script>
+<script src="../content/ch5.js"></script>
+<script src="../content/ch6.js"></script>
+<script src="../content/ch7.js"></script><script src="../content/ch8.js"></script><script src="../content/ch9.js"></script><script src="../content/ch10.js"></script>
+<script src="../content/ch11.js"></script>
+<script src="../content/ch12.js"></script>
+<script src="../content/ch13.js"></script>
+
+<script src="../content/sprint.js"></script><script src="../content/sprint2.js"></script>
+<script src="../content/cheatmulti.js"></script>
+<script src="../content/review.js"></script><script src="../content/review2.js"></script><script src="../content/mistakes.js"></script>
+<script src="../content/mockmulti.js"></script>
+<script src="../content/exams.js"></script>
+<script src="../content/exam0.js"></script>
+<script src="../content/exam_mcq1.js"></script><script src="../content/exam_sprint.js"></script><script src="../content/exam_sprint2.js"></script>
+
+
+
+
+<script src="../content/bootcamp.js"></script>
+<script src="../content/lect1.js"></script>
+<script src="../content/lect2.js"></script>
+<script src="../content/lect3.js"></script>
+<script src="../content/lect4.js"></script>
+<script src="../content/lect5.js"></script>
+<script src="../content/lect6.js"></script>
+<script src="../content/lect7.js"></script><script src="../content/lect8.js"></script><script src="../content/lect9.js"></script><script src="../content/lect10.js"></script>
+<script src="../content/lect11.js"></script>
+<script src="../content/lect12.js"></script>
+<script src="../content/lect13.js"></script>
+<script>
+setTimeout(function(){
+  var keys = Object.keys(window.HS || {}).join(",");
+  var d = document.createElement("pre"); d.id = "out";
+  d.textContent = "E=" + JSON.stringify(window.__E) + "\nKEYS=" + keys;
+  document.body.appendChild(d);
+}, 1200);
+</script></body></html>

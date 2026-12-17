@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据结构与算法 1 · 互动学习站</title>
+<meta name="description" content="数据结构与算法 1 互动学习站：13 章精讲、319 道练习、错题本、易错动作营与 9 套限时模拟卷，纯静态离线可用。">
+<meta name="theme-color" content="#2f6fed">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=20261220a">
+<link rel="stylesheet" href="assets/app.css?v=20261220a">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <h1>数据结构与算法 1</h1>
+      <div class="sub">互动学习站 · L01–L18 · 开源学习项目</div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <button class="navbtn" id="navToggle" aria-label="目录">☰ 目录</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="spacer"></div>
+      <div class="pill" id="pill-left">38 节 · 6 周计划 · 9 套模拟卷</div>
+    </div>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<script>
+window.__ERR = [];
+window.addEventListener("error", function (e) { window.__ERR.push(e.message || String(e)); });
+window.addEventListener("unhandledrejection", function (e) { window.__ERR.push("promise:" + e.reason); });
+</script>
+<script src="assets/katex/katex.min.js?v=20261220a"></script>
+<script src="assets/katex/contrib/auto-render.min.js?v=20261220a"></script>
+
+<!-- 内容数据：缺哪个文件都不会影响其它章节 -->
+<script src="content/meta.js?v=20261220a"></script>
+<script src="content/ch1.js?v=20261220a"></script>
+<script src="content/ch2.js?v=20261220a"></script>
+<script src="content/ch3.js?v=20261220a"></script>
+<script src="content/ch4.js?v=20261220a"></script>
+<script src="content/ch5.js?v=20261220a"></script>
+<script src="content/ch6.js?v=20261220a"></script>
+<script src="content/ch7.js?v=20261220a"></script>
+<script src="content/ch8.js?v=20261220a"></script>
+<script src="content/ch9.js?v=20261220a"></script>
+<script src="content/ch10.js?v=20261220a"></script>
+  <script src="content/ch11.js?v=20261220a"></script>
+  <script src="content/ch12.js?v=20261220a"></script>
+<script src="content/ch13.js?v=20261220a"></script>
+<script src="content/sprint.js?v=20261220a"></script>
+<script src="content/sprint2.js?v=20261220a"></script>
+<script src="content/cheatmulti.js?v=20261220a"></script>
+<script src="content/review.js?v=20261220a"></script>
+<script src="content/review2.js?v=20261220a"></script>
+<script src="content/mistakes.js?v=20261220a"></script>
+<script src="content/mockmulti.js?v=20261220a"></script>
+<script src="content/exams.js?v=20261220a"></script>
+<script src="content/exam0.js?v=20261220a"></script>
+<script src="content/exam_mcq1.js?v=20261220a"></script>
+<script src="content/exam_sprint.js?v=20261220a"></script>
+<script src="content/exam_sprint2.js?v=20261220a"></script>
+<script src="content/bootcamp.js?v=20261220a"></script>
+<script src="content/lect1.js?v=20261220a"></script>
+<script src="content/lect2.js?v=20261220a"></script>
+<script src="content/lect3.js?v=20261220a"></script>
+<script src="content/lect4.js?v=20261220a"></script>
+<script src="content/lect5.js?v=20261220a"></script>
+<script src="content/lect6.js?v=20261220a"></script>
+<script src="content/lect7.js?v=20261220a"></script>
+<script src="content/lect8.js?v=20261220a"></script>
+<script src="content/lect9.js?v=20261220a"></script>
+<script src="content/lect10.js?v=20261220a"></script>
+  <script src="content/lect11.js?v=20261220a"></script>
+  <script src="content/lect12.js?v=20261220a"></script>
+<script src="content/lect13.js?v=20261220a"></script>
+
+<script src="assets/app.js?v=20261220a"></script>
+<script>
+  // 自检：把运行时错误写到 DOM，供 headless 检查
+  setTimeout(function () {
+    var d = document.createElement("pre");
+    d.id = "errlog";
+    d.style.display = "none";
+    d.textContent = (window.__ERR && window.__ERR.length) ? ("ERRS:" + window.__ERR.join(" | ")) : "ERRS:none";
+    document.body.appendChild(d);
+  }, 2500);
+</script>
+</body>
+</html>
