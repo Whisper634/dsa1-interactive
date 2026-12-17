@@ -4,6 +4,8 @@
 
 一个纯静态、双击即可离线使用的学习站：章节讲义 + 自动判分练习 + 错题本 + 易错动作营 + 限时模拟卷 + 学习统计。全部内容改动都在 `content/*.js`，没有后端、没有构建依赖。
 
+**在线预览**：<https://whisper634.github.io/dsa1-interactive/> · **GitHub**：<https://github.com/Whisper634/dsa1-interactive> · **Gitee 镜像**：<https://gitee.com/Whisper634/dsa1-interactive-course>
+
 ![首页](docs/screenshot-home.jpg)
 ![小节页面](docs/screenshot-section.jpg)
 ![讲义页面](docs/screenshot-lecture.jpg)
