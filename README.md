@@ -111,3 +111,14 @@ python3 tools/build_single.py
 代码与原创内容采用 MIT License，详见 [LICENSE](LICENSE)。KaTeX 及其字体为 MIT 许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 本仓库为个人学习整理，与任何学校或课程机构无关。
+
+## 复用为其他课程的模板
+
+本站是「引擎与内容分离」的：`assets/app.js` + `assets/app.css` + `assets/katex/` 是通用引擎，`content/*.js` 是纯数据。要改成另一门课：
+
+1. 复制整个仓库，删除不需要的 `content/ch*.js`、`lect*.js`、`review*.js` 等；
+2. 按同样的数据结构写新的 `content/chN.js`（或从 `examples` 参考 `ch1.js`），并同步 `index.html` 的脚本加载列表；
+3. 调整 `tools/selftest.html` 里的章节数组、节数/题数断言，以及 `README.md` 的统计；
+4. 跑 `tools/selftest.html`、`tools/syntax-check.html`、`tools/build_single.py` 三步自检。
+
+更轻量的单文件小测页（单选/数值/填空）可以用姐妹项目 [`study-web-scaffold`](https://github.com/Whisper634/dsh-study-skills/tree/main/study-web-scaffold)；学科出题/校验工具见 [`discrete-math-bank`](https://github.com/Whisper634/dsh-study-skills/tree/main/discrete-math-bank)。
